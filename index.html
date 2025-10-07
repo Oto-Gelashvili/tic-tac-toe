@@ -11,10 +11,43 @@
       rel="stylesheet"
       href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&icon_names=close"
     />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
     <link rel="stylesheet" href="styles.css" />
     <title>Tic Tac Toe</title>
   </head>
   <body>
+    <main>
+      <div class="cont">
+        <div class="gameHeading">
+          <div class="heading">
+            <i class="fa-solid fa-o" style="color: #f2b03e"></i>
+            <i class="fa-solid fa-x" style="color: #30c4c1"></i>
+          </div>
+          <div class="turnTracker"><span>X</span> TURN</div>
+          <i class="fa-solid fa-rotate-left reset"></i>
+        </div>
+        <form action="" method="post">
+          <legend>Pick Your Names</legend>
+          <div class="inputCont">
+            <label for="nameOne" class="playerOne"
+              >Player One: <i class="fa-solid fa-x" style="color: #30c4c1"></i>
+            </label>
+            <input type="text" id="nameOne" placeholder="Player Ones Name" />
+          </div>
+          <div class="inputCont">
+            <label for="nameTwo" class="playerTwo"
+              >Player Two: <i class="fa-solid fa-o" style="color: #f2b03e"></i>
+            </label>
+            <input type="text" id="nameTwo" placeholder="Player Ones Two" />
+          </div>
+          <button type="submit">Start</button>
+        </form>
+        <div class="gridCont"></div>
+      </div>
+    </main>
     <script src="index.js"></script>
   </body>
 </html>
