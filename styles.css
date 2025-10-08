@@ -103,7 +103,7 @@ main {
 main .cont {
   display: flex;
   flex-direction: column;
-  gap: 0.8rem;
+  gap: 2.4rem;
   align-items: center;
 }
 main .gridCont {
@@ -140,7 +140,7 @@ main .gridCont {
   grid-template-columns: 1fr;
   align-items: center;
   justify-items: start;
-  gap: 1.6rem;
+  gap: 2.4rem;
 }
 
 .heading {
@@ -234,4 +234,33 @@ form button:active {
   background-color: transparent;
   border-color: #fff;
   color: #f2b03e;
+}
+.resultsCont {
+  display: none;
+  width: 100%;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2.4rem;
+}
+.resultsCont div {
+  border-radius: 8px;
+  padding: 1.2rem;
+  color: #1a2b33;
+  text-align: center;
+  text-transform: uppercase;
+}
+.resultsCont .xResults {
+  background-color: #30c4c1;
+}
+.resultsCont .oResults {
+  background-color: #f2b03e;
+}
+.resultsCont .tieResults {
+  background-color: #abbec7;
+}
+.resultsCont .resultsHeading {
+  font-size: 1.4rem;
+}
+.resultsCont .resultsScore {
+  font-size: 1.8rem;
+  font-weight: 700;
 }

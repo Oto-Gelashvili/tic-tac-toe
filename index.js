@@ -22,12 +22,13 @@ const Players = {
   player2: null,
 };
 function createPlayer(name, mark) {
-  return { name: name, mark: mark };
+  return { name: name, mark: mark, score: 0 };
 }
 
 const gameFlow = (function () {
   let turn = 0;
   let startingPlayer = 0;
+  let tieCount = 0;
 
   const winningLines = [
     [0, 1, 2],
@@ -46,21 +47,21 @@ const gameFlow = (function () {
 
   //use IIFE to make stuff private and only expose then when needed
   function makeMove(index) {
-    const playerKey = Object.keys(Players)[turn % Object.keys(Players).length];
-    const { mark, name } = Players[playerKey];
+    const currentPlayer = getCurrentPlayer();
+    const { mark } = currentPlayer;
 
     Gameboard.updateCell(index, mark);
     handleDOM.renderBoard();
 
     if (turn >= 4 && checkWin(index, mark)) {
-      console.log(`${name} wins!`);
-      Gameboard.reset();
+      currentPlayer.score++;
+      resetGame();
       return;
     }
 
     if (checkTie()) {
-      console.log("It's a tie!");
-      Gameboard.reset();
+      tieCount++;
+      resetGame();
       return;
     }
     turn++;
@@ -86,9 +87,20 @@ const gameFlow = (function () {
     Gameboard.reset();
     turn = 0;
     startingPlayer = 1 - startingPlayer;
+    handleDOM.displayResults();
+  }
+  function resetScores() {
+    Object.values(Players).forEach((player) => {
+      player.score = 0;
+    });
+    tieCount = 0;
+    handleDOM.displayResults();
+  }
+  function getTieCount() {
+    return tieCount;
   }
 
-  return { makeMove, resetGame, getCurrentPlayer };
+  return { makeMove, resetGame, getCurrentPlayer, resetScores, getTieCount };
 })();
 
 const handleDOM = (function () {
@@ -121,6 +133,17 @@ const handleDOM = (function () {
         '.turnTracker span'
       ).textContent = `${currentPlayer.mark}`;
     },
+    displayResults: function () {
+      const resultsCont = document.querySelector('.resultsCont');
+      const xResults = document.querySelector('.xResults');
+      const oResults = document.querySelector('.oResults');
+      const tieResults = document.querySelector('.tieResults');
+      // xResults.innerHTML = `${Players.player1.name + Players.player1.score}`;
+      resultsCont.style.display = 'grid';
+      xResults.innerHTML = `<p class='resultsHeading'>${Players.player1.name}</p><p class='resultsScore'>${Players.player1.score}</p>`;
+      oResults.innerHTML = `<p class='resultsHeading'>${Players.player2.name}</p><p class='resultsScore'>${Players.player2.score}</p>`;
+      tieResults.innerHTML = `<p class='resultsHeading'>Ties</p><p class='resultsScore'>${gameFlow.getTieCount()}</p>`;
+    },
   };
 })();
 
@@ -152,6 +175,7 @@ const formController = (function () {
     // initial render of board and event listener attachment
     handleDOM.renderBoard();
     handleDOM.handleMarking();
+    handleDOM.displayResults();
 
     // hide form
     form.style.display = 'none';
@@ -174,5 +198,7 @@ const resetBtn = document.querySelector('.reset');
 
 resetBtn.addEventListener('click', () => {
   gameFlow.resetGame();
+  gameFlow.resetScores();
+
   handleDOM.renderBoard();
 });
