@@ -98,7 +98,7 @@ main {
   justify-content: center;
   gap: 2.4rem;
   flex: 1;
-  padding: 2.4rem;
+  padding: 4.8rem 2.4rem;
 }
 main .cont {
   display: flex;
@@ -263,4 +263,22 @@ form button:active {
 .resultsCont .resultsScore {
   font-size: 1.8rem;
   font-weight: 700;
+}
+@media (max-width: 475px) {
+  main {
+    padding: 2.4rem 1.2rem;
+  }
+  main .gameHeading,
+  main .gridCont,
+  main .resultsCont {
+    gap: 1.4rem;
+  }
+  .cell {
+    width: 8rem;
+    height: 8rem;
+    font-size: 4.8rem;
+  }
+  .resultsCont div {
+    padding: 0.8rem 0.4rem;
+  }
 }

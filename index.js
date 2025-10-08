@@ -138,7 +138,6 @@ const handleDOM = (function () {
       const xResults = document.querySelector('.xResults');
       const oResults = document.querySelector('.oResults');
       const tieResults = document.querySelector('.tieResults');
-      // xResults.innerHTML = `${Players.player1.name + Players.player1.score}`;
       resultsCont.style.display = 'grid';
       xResults.innerHTML = `<p class='resultsHeading'>${Players.player1.name}</p><p class='resultsScore'>${Players.player1.score}</p>`;
       oResults.innerHTML = `<p class='resultsHeading'>${Players.player2.name}</p><p class='resultsScore'>${Players.player2.score}</p>`;
